@@ -168,3 +168,36 @@ def functions_menu():
             break
         else:
             print("Неверный пункт. Выберите букву от а до е.")
+
+def main():
+    h, w = 0, 0
+    while True:
+        print("\n========== ГЛАВНОЕ МЕНЮ ==========")
+        print("1. Ввод размера массива")
+        print("2. Создание массива")
+        print("3. Просмотр созданного массива")
+        print("4. Выполнение функций")
+        print("5. Выход")
+        choice = input("Выберите пункт меню (1-5): ").strip()
+
+        if choice == "1":
+            h, w = input_size()
+            print(f"Размерность установлена: {h} строк x {w} столбцов.")
+        elif choice == "2":
+            if h <= 0 or w <= 0:
+                print("Сначала укажите размеры в пункте 1!")
+            else:
+                create_matrix(h, w)
+        elif choice == "3":
+            print_matrix()
+        elif choice == "4":
+            functions_menu()
+        elif choice == "5":
+            print("Выход из программы. До свидания!")
+            break
+        else:
+            print("Неверный пункт. Введите число от 1 до 5.")
+
+
+if __name__ == "__main__":
+    main()
