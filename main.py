@@ -54,3 +54,14 @@ def create_matrix(h, w):
             break
         else:
             print("Неверный пункт, попробуйте снова.")
+
+
+def print_matrix(mat=None):
+    """Красивый табличный вывод массива на экран."""
+    target = mat if mat is not None else matrix
+    if target is None or len(target) == 0:
+        print("Массив ещё не создан.")
+        return
+    print("\nТекущий массив:")
+    for row in target:
+        print(" ".join(f"{val:4}" for val in row))
