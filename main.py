@@ -1,4 +1,5 @@
 # main.py
+import copy
 import random
 
 matrix = None
@@ -65,3 +66,105 @@ def print_matrix(mat=None):
     print("\nТекущий массив:")
     for row in target:
         print(" ".join(f"{val:4}" for val in row))
+
+
+# Функция 4: Сумма элементов, имеющих оба нечётных индекса
+def func_4():
+    total = 0
+    h = len(matrix)
+    w = len(matrix[0])
+    elements = []
+    for i in range(1, h, 2):
+        for j in range(1, w, 2):
+            total += matrix[i][j]
+            elements.append((i, j, matrix[i][j]))
+    print(f"Элементы с обоими нечётными индексами [i, j, val]: {elements}")
+    print(f"Сумма: {total}")
+
+
+# Функция 6: Сумма элементов каждого столбца и строки
+def func_6():
+    h = len(matrix)
+    w = len(matrix[0])
+    print("Суммы по строкам:")
+    for i in range(h):
+        print(f"  Строка {i}: {sum(matrix[i])}")
+    print("Суммы по столбцам:")
+    for j in range(w):
+        col_sum = sum(matrix[i][j] for i in range(h))
+        print(f"  Столбец {j}: {col_sum}")
+
+
+# Функция 9: Сумма элементов выше главной диагонали
+def func_9():
+    h = len(matrix)
+    w = len(matrix[0])
+    total = 0
+    elements = []
+    for i in range(h):
+        for j in range(i + 1, w):
+            total += matrix[i][j]
+            elements.append(matrix[i][j])
+    print(f"Элементы выше главной диагонали: {elements}")
+    print(f"Сумма: {total}")
+
+
+# Функция 11: Количество отрицательных элементов ниже главной диагонали
+def func_11():
+    h = len(matrix)
+    w = len(matrix[0])
+    count = 0
+    elements = []
+    for i in range(h):
+        for j in range(min(i, w)):
+            if matrix[i][j] < 0:
+                count += 1
+                elements.append((i, j, matrix[i][j]))
+    print(f"Отрицательные элементы ниже главной диагонали: {elements}")
+    print(f"Количество: {count}")
+
+
+# Функция 19: Поменять местами первый и последний столбец
+def func_19():
+    h = len(matrix)
+    w = len(matrix[0])
+    if w < 2:
+        print("В массиве меньше 2 столбцов. Обмен невозможен.")
+        return
+    modified = copy.deepcopy(matrix)
+    for i in range(h):
+        modified[i][0], modified[i][w - 1] = modified[i][w - 1], modified[i][0]
+    print("Массив после замены первого и последнего столбца:")
+    print_matrix(modified)
+
+
+def functions_menu():
+    """Подменю выполнения функций (пункты а-е)."""
+    if matrix is None:
+        print("Ошибка: массив ещё не создан. Сначала выполните пункты 1 и 2!")
+        return
+
+    while True:
+        print("\n--- Меню функций (Вариант 16) ---")
+        print("а. Сумма элементов с обоими нечётными индексами (Задание 4)")
+        print("б. Сумма элементов каждого столбца и строки (Задание 6)")
+        print("в. Сумма элементов выше главной диагонали (Задание 9)")
+        print("г. Количество отрицательных элементов ниже главной диагонали (Задание 11)")
+        print("д. Поменять местами первый и последний столбец (Задание 19)")
+        print("е. Назад")
+        sub_choice = input("Выберите подпункт (а-е): ").strip().lower()
+
+        if sub_choice in ("а", "a"):
+            func_4()
+        elif sub_choice in ("б", "b"):
+            func_6()
+        elif sub_choice in ("в", "v", "c"):
+            func_9()
+        elif sub_choice in ("г", "g", "d"):
+            func_11()
+        elif sub_choice in ("д", "d"):
+            func_19()
+        elif sub_choice in ("е", "e"):
+            break
+        else:
+            print("Неверный пункт. Выберите букву от а до е.")
