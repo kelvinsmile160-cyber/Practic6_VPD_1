@@ -1,6 +1,7 @@
 # main.py
 import copy
 import random
+import sys
 
 matrix = None
 
