@@ -144,36 +144,39 @@ def swap_first_last_columns():
     print_matrix(modified)
 
 
+# (кириллица, латиница по порядку, название, функция)
+FUNCTION_ITEMS = [
+    ("а", "a", "Сумма элементов с обоими нечётными индексами (Задание 4)", sum_odd_index_elements),
+    ("б", "b", "Сумма элементов каждого столбца и строки (Задание 6)", print_row_col_sums),
+    ("в", "c", "Сумма элементов выше главной диагонали (Задание 9)", sum_above_main_diagonal),
+    ("г", "d", "Количество отрицательных элементов ниже главной диагонали (Задание 11)", count_negatives_below_main_diagonal),
+    ("д", "e", "Поменять местами первый и последний столбец (Задание 19)", swap_first_last_columns),
+]
+BACK_KEYS = ("е", "f")
+
+
 def functions_menu():
-    """Подменю выполнения функций (пункты а-е)."""
+    """Подменю выполнения функций (пункты а-д и «Назад»)."""
     if matrix is None:
         print(MSG_NO_MATRIX)
         return
 
     while True:
         print("\n--- Меню функций (Вариант 16) ---")
-        print("а. Сумма элементов с обоими нечётными индексами (Задание 4)")
-        print("б. Сумма элементов каждого столбца и строки (Задание 6)")
-        print("в. Сумма элементов выше главной диагонали (Задание 9)")
-        print("г. Количество отрицательных элементов ниже главной диагонали (Задание 11)")
-        print("д. Поменять местами первый и последний столбец (Задание 19)")
-        print("е. Назад")
-        sub_choice = input("Выберите подпункт (а-е): ").strip().lower()
+        for cyr, lat, label, _ in FUNCTION_ITEMS:
+            print(f"{cyr} ({lat}). {label}")
+        print(f"{BACK_KEYS[0]} ({BACK_KEYS[1]}). Назад")
+        choice = input("Выберите подпункт (а-е или a-f): ").strip().lower()
 
-        if sub_choice in ("а", "a"):
-            sum_odd_index_elements()
-        elif sub_choice in ("б", "b"):
-            print_row_col_sums()
-        elif sub_choice in ("в", "v", "c"):
-            sum_above_main_diagonal()
-        elif sub_choice in ("г", "g", "d"):
-            count_negatives_below_main_diagonal()
-        elif sub_choice in ("д", "d"):
-            swap_first_last_columns()
-        elif sub_choice in ("е", "e"):
+        if choice in BACK_KEYS:
             break
+        for cyr, lat, _, handler in FUNCTION_ITEMS:
+            if choice in (cyr, lat):
+                handler()
+                break
         else:
-            print("Неверный пункт. Выберите букву от а до е.")
+            print("Неверный пункт. Выберите букву от а до е (или от a до f).")
+
 
 def main():
     h, w = 0, 0
