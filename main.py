@@ -4,6 +4,7 @@ import random
 
 matrix = None
 
+MAX_SIZE = 20  # ограничение размера, чтобы ручной ввод и вывод оставались разумными
 MSG_NO_MATRIX = "Массив ещё не создан. Сначала выполните пункты 1 и 2."
 
 
@@ -16,12 +17,15 @@ def read_int(prompt):
             print("Ошибка: введите целое число.")
 
 
-def read_positive_int(prompt):
-    """Запрашивает целое положительное число."""
+def read_positive_int(prompt, max_value=None):
+    """Запрашивает целое положительное число (не больше max_value, если задан)."""
     while True:
         value = read_int(prompt)
         if value <= 0:
             print("Ошибка: число должно быть положительным.")
+            continue
+        if max_value is not None and value > max_value:
+            print(f"Ошибка: число не должно превышать {max_value}.")
             continue
         return value
 
@@ -29,8 +33,8 @@ def read_positive_int(prompt):
 def input_size():
     """Ввод количества строк и столбцов двумерного массива."""
     global matrix
-    h = read_positive_int("Введите количество строк (высоту): ")
-    w = read_positive_int("Введите количество столбцов (ширину): ")
+    h = read_positive_int("Введите количество строк (высоту): ", MAX_SIZE)
+    w = read_positive_int("Введите количество столбцов (ширину): ", MAX_SIZE)
     matrix = None  # Сброс старого массива при смене размеров
     return h, w
 
@@ -209,4 +213,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print("\nВыход из программы.")
